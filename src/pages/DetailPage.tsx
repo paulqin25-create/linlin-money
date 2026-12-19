@@ -10,7 +10,6 @@ import { CatIcon } from '../utils/iconMap';
 import { repo } from '../db/repo';
 import { MonthPicker } from '../components/MonthPicker';
 import { EmptyState } from '../components/EmptyState';
-import { SyncChip } from '../components/SyncChip';
 import { Sheet } from '../components/Sheet';
 import { PhotoViewer } from '../components/PhotoViewer';
 import type { Bill, Category, Account } from '../types';
@@ -125,7 +124,7 @@ export function DetailPage() {
               {curLedger?.name ?? '默认账本'}
               <ChevronDown size={16} />
             </button>
-            <h1 className="text-lg font-bold tracking-wide">鲨鱼记账</h1>
+            <h1 className="text-lg font-bold tracking-wide">琳琳记账</h1>
             <div className="flex items-center gap-3">
               <button aria-label="搜索" onClick={() => { setSearchOpen((v) => !v); setQuery(''); }}>
                 <Search size={20} />
@@ -141,7 +140,6 @@ export function DetailPage() {
               <ChevronDown size={18} className="mb-0.5" />
             </button>
             <div className="flex items-center gap-2">
-              <SyncChip onClick={() => navigate('/settings/backup')} />
               <button aria-label="隐藏金额" onClick={() => setSettings({ hideAmount: !hide })}>
                 {hide ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>

@@ -140,7 +140,7 @@ export function ReportPage() {
       const canvas = await renderReportCard(year, stats, hide);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), 'image/png'));
       if (!blob) throw new Error();
-      await downloadBlob(`鲨鱼记账-${year}年度报告.png`, blob);
+      await downloadBlob(`琳琳记账-${year}年度报告.png`, blob);
       toast('卡片已生成');
     } catch {
       toast('卡片生成失败', 'err');
@@ -332,7 +332,7 @@ async function renderReportCard(year: number, stats: YearStats, hide: boolean): 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = INK2;
   ctx.font = `500 34px ${FONT}`;
-  ctx.fillText('鲨鱼记账 · SHARK LEDGER', 80, 120);
+  ctx.fillText('琳琳记账 · LINLIN', 80, 120);
   ctx.fillStyle = GOLD;
   ctx.font = `700 76px ${FONT}`;
   ctx.fillText(`${year} 年度报告`, 80, 220);
@@ -410,7 +410,7 @@ async function renderReportCard(year: number, stats: YearStats, hide: boolean): 
   // 页脚
   ctx.fillStyle = INK3;
   ctx.font = `400 26px ${FONT}`;
-  ctx.fillText('由鲨鱼记账生成 · 记账，从今天开始', 80, CARD_H - 60);
+  ctx.fillText('由琳琳记账生成 · 记账，从今天开始', 80, CARD_H - 60);
 
   return canvas;
 }

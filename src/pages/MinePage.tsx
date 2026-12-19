@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, Settings, Share, Info } from 'lucide-react';
+import { ChevronRight, Settings, Share, Info, Database } from 'lucide-react';
 import { useData } from '../store/data';
 import { useSettings } from '../store/settings';
 import { dayKey } from '../utils/date';
@@ -45,8 +45,9 @@ export function MinePage() {
 
       <div className="px-3 -mt-3 space-y-3">
         <div className="bg-card rounded-2xl divide-y divide-line">
+          <Row icon={<Database size={20} />} label="备份与导入" onClick={() => navigate('/settings/data')} />
           <Row icon={<Settings size={20} />} label="设置" onClick={() => navigate('/settings')} />
-          <Row
+          {!isStandalone() && <Row
             icon={<Share size={20} />}
             label="添加到主屏幕"
             onClick={() => {
@@ -54,7 +55,7 @@ export function MinePage() {
               setGuideOpen(true);
               setSettings({ guideSeen: true });
             }}
-          />
+          />}
           <Row icon={<Info size={20} />} label="关于" onClick={() => navigate('/settings/about')} />
         </div>
       </div>
@@ -63,9 +64,9 @@ export function MinePage() {
         <div className="px-4 pb-6 text-sm text-ink-2 space-y-2">
           {isIOS ? (
             <>
-              <p>1. 点击 Safari 底部的「分享」按钮</p>
+              <p>1. 在 Safari 中轻点「共享」</p>
               <p>2. 向下滑动，选择「添加到主屏幕」</p>
-              <p>3. 点击右上角「添加」，即可像原生 App 一样打开</p>
+              <p>3. 如有「作为网页 App 打开」，请开启，再轻点「添加」</p>
             </>
           ) : (
             <>
@@ -73,7 +74,7 @@ export function MinePage() {
               <p>2. 选择「添加到主屏幕」/「安装应用」</p>
             </>
           )}
-          <p className="text-xs text-ink-3 pt-2">安装后离线也可正常使用，数据保存在本机。</p>
+          <p className="text-xs text-ink-3 pt-2">请从主屏幕图标打开后再记账，定期导出备份。</p>
         </div>
       </Sheet>
     </div>
