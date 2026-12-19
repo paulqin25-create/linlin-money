@@ -2,7 +2,7 @@
  * 必须是外链同源文件（CSP script-src 'self' 禁止内联）。 */
 (function () {
   try {
-    var raw = localStorage.getItem('shark-settings');
+    var raw = localStorage.getItem('linlin-settings');
     var appearance = raw ? (JSON.parse(raw).state || {}).appearance : 'auto';
     var dark =
       appearance === 'dark' ||
