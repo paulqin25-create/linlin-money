@@ -1,3 +1,13 @@
+# 琳琳记账
+
+[打开个人版](https://paulqin25-create.github.io/linlin-money/) · [原项目](https://github.com/joshjeoa/shark-ledger) · [MIT 许可](LICENSE)
+
+本版本仅使用本机存储，不启用账号和云同步。请先用 Safari 添加到主屏幕，再从图标打开记账。通过「我的 → 备份与导入」导出 JSON 文件，凭证照片请单独留存。不要向这个公开仓库提交任何个人账单或备份。
+
+以下是上游版本的说明，云功能不适用于此个人版。
+
+---
+
 # 🦈 鲨鱼记账 Shark Ledger
 
 > 轻量、无广告、可离线、可加密云备份的个人记账 PWA。
