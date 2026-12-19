@@ -50,14 +50,14 @@ export const useSettings = create<SettingsState>()(
       colorAmounts: false,
       themeColor: '#E4C066',
       appearance: 'auto',
-      nickname: '我',
+      nickname: '琳琳',
       lastCategory: {},
       guideSeen: false,
       photoCloudAuto: false,
       set: (p) => set(p),
     }),
     {
-      name: 'shark-settings',
+      name: 'linlin-settings',
       storage: createJSONStorage(() => safeStorage),
       version: 2,
       // v0 黄色 → v1 iOS 蓝 → v2 香槟金（暗色金融风）：
