@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="jade" x2=".86" y2="1">
+      <stop stop-color="#14675e"/><stop offset="1" stop-color="#0b393d"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".35" y2="1">
+      <stop stop-color="#fff1bd"/><stop offset="1" stop-color="#edb24d"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".2" y2="1">
+      <stop stop-color="#fffdf2"/><stop offset="1" stop-color="#f7e8c5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#jade)" d="M0 0h512v512H0z"/>
+  <path d="M95 212q0-24 28-34l212-73q34-11 34 25v177H95z" fill="#88caa6"/>
+  <path d="M95 218q0-27 25-32l239-43q35-6 35 27v151H95z" fill="url(#gold)"/>
+  <rect x="92" y="187" width="318" height="211" rx="44" fill="#082f30" opacity=".48"/>
+  <rect x="92" y="180" width="318" height="207" rx="44" fill="url(#paper)"/>
+  <path d="M185 234l39 49 39-49m-72 52h66m-66 28h66m-33-29v55" stroke="#13524b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M419 240h-61a42 42 0 0 0 0 84h61a9 9 0 0 0 9-9v-66a9 9 0 0 0-9-9Z" fill="#104944"/>
+  <circle cx="359" cy="282" r="17" fill="url(#gold)"/>
+  <path d="M154 71q5 39 44 44-39 5-44 44-5-39-44-44 39-5 44-44" fill="#ffe7a4"/>
+</svg>
