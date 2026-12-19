@@ -1,14 +1,14 @@
 import { deleteDB, openDB, type IDBPDatabase } from 'idb';
 
 export const SCHEMA_VERSION = 2;
-export const DB_NAME = 'shark-ledger';
+export const DB_NAME = 'linlin-ledger';
 
 export type StorageMode = 'idb' | 'local' | 'memory';
 
 /** 运行时写入探测：IDB → localStorage → 内存（Safari 私密模式等场景） */
 export async function probeStorage(): Promise<StorageMode> {
   try {
-    const t = await openDB('shark-probe', 1, {
+    const t = await openDB('linlin-probe', 1, {
       upgrade(db) {
         if (!db.objectStoreNames.contains('t')) db.createObjectStore('t');
       },
@@ -18,14 +18,14 @@ export async function probeStorage(): Promise<StorageMode> {
     await tx.done;
     t.close();
     // 另一标签页占用探测库时 deleteDB 会 reject，吞掉避免未处理的 Promise 异常
-    deleteDB('shark-probe').catch(() => {});
+    deleteDB('linlin-probe').catch(() => {});
     return 'idb';
   } catch {
     /* fallthrough */
   }
   try {
-    localStorage.setItem('__shark_probe', '1');
-    localStorage.removeItem('__shark_probe');
+    localStorage.setItem('__linlin_probe', '1');
+    localStorage.removeItem('__linlin_probe');
     return 'local';
   } catch {
     /* fallthrough */

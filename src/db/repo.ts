@@ -15,7 +15,7 @@ export interface DBData {
   meta: Record<string, unknown>;
 }
 
-const LS_KEY = 'shark-ledger-fallback';
+const LS_KEY = 'linlin-ledger-fallback';
 const STORES = ['bills', 'categories', 'accounts', 'tags', 'ledgers', 'budgets'] as const;
 type StoreName = (typeof STORES)[number];
 
@@ -87,7 +87,7 @@ class Repo {
     if (expired.length) await this.flush();
     // 多标签页同步
     try {
-      this.bc = new BroadcastChannel('shark-ledger');
+      this.bc = new BroadcastChannel('linlin-ledger');
       this.bc.onmessage = () => this.scheduleReload();
     } catch {
       /* 旧浏览器忽略 */
