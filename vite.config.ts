@@ -31,6 +31,8 @@ export default defineConfig({
     injectCsp(),
     VitePWA({
       registerType: 'prompt',
+      // Both icon sizes are already included by the PNG glob. List them only once.
+      includeManifestIcons: false,
       manifest: {
         name: '琳琳记账',
         short_name: '琳琳记账',
@@ -48,7 +50,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}'],
         navigateFallback: 'index.html',
       },
     }),
@@ -56,7 +58,6 @@ export default defineConfig({
   server: { host: true },
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   build: {
-    assetsDir: '',
     target: 'es2020',
     rollupOptions: {
       output: {
