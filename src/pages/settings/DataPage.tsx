@@ -1,10 +1,9 @@
 ﻿import { useRef, useState } from 'react';
-import { Download, Upload, FileDown, FileUp, Trash2, RotateCcw, Sparkles } from 'lucide-react';
+import { Download, Upload, FileDown, FileUp, Trash2, RotateCcw } from 'lucide-react';
 import { SettingsShell } from './SettingsShell';
 import { useData } from '../../store/data';
 import { useUI } from '../../store/ui';
 import { repo } from '../../db/repo';
-import { seedDemoBills } from '../../db/seed';
 import {
   billsToCSV,
   parseCSVToBills,
@@ -15,7 +14,7 @@ import {
 } from '../../utils/csv';
 import { downloadFile } from '../../utils/download';
 import { validateDump } from '../../utils/merge';
-import { dayKey, monthKey } from '../../utils/date';
+import { dayKey } from '../../utils/date';
 import { toYuan } from '../../utils/money';
 import { Sheet } from '../../components/Sheet';
 import type { FullDump } from '../../types';
@@ -28,7 +27,6 @@ export function DataPage() {
   const accounts = useData((s) => s.accounts);
   const tags = useData((s) => s.tags);
   const currentLedgerId = useData((s) => s.currentLedgerId);
-  const budgets = useData((s) => s.budgets);
   const restoreBill = useData((s) => s.restoreBill);
   const toast = useUI((s) => s.toast);
   const confirm = useUI((s) => s.confirm);
@@ -50,7 +48,7 @@ export function DataPage() {
   const exportJSON = async () => {
     const dump = repo.fullDump();
     await downloadFile(`ledger-backup-${today()}.json`, JSON.stringify(dump, null, 2), 'application/json');
-    toast('全量备份已导出');
+    toast('已生成账本备份');
   };
 
   const onPickFile = async (f: File | null) => {
@@ -84,23 +82,6 @@ export function DataPage() {
     await repo.replaceAll(importData, strategy);
     setImportData(null);
     toast('导入完成');
-  };
-
-  const insertDemo = async () => {
-    if (active.length > 0) {
-      const ok = await confirm({
-        title: '插入演示数据？',
-        message: `本地已有 ${active.length} 笔账单，演示数据会合并加入，不影响现有记录`,
-        confirmText: '插入',
-      });
-      if (!ok) return;
-    }
-    const demo = seedDemoBills(categories, accounts, currentLedgerId);
-    await repo.insertBills(demo);
-    // 当前月还没有预算时顺手设一个，方便预算环有内容展示
-    const ym = monthKey(Date.now());
-    if (!budgets.some((b) => b.yearMonth === ym)) await repo.setBudget(ym, 500000);
-    toast(`已插入 ${demo.length} 笔演示数据`);
   };
 
   const onPickCSV = async (f: File | null) => {
@@ -142,14 +123,14 @@ export function DataPage() {
   return (
     <SettingsShell title="数据管理">
       <div className="px-3 pt-3 space-y-3">
+        <p className="px-2 text-xs leading-5 text-ink-2">账本仅保存在本机。换机或清理数据前，请把 JSON 备份存到「文件」。备份不包含凭证照片，请另存原图。</p>
         <div className="bg-card rounded-2xl divide-y divide-line">
           <Btn icon={<FileDown size={18} />} label="导出 CSV（Excel 可打开）" onClick={() => void exportCSV()} />
-          <Btn icon={<Download size={18} />} label="导出全量 JSON 备份" onClick={() => void exportJSON()} />
+          <Btn icon={<Download size={18} />} label="导出账本 JSON 备份" onClick={() => void exportJSON()} />
           <Btn icon={<Upload size={18} />} label="导入 JSON 备份" onClick={() => fileRef.current?.click()} />
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onPickFile(e.target.files?.[0] ?? null)} />
           <Btn icon={<FileUp size={18} />} label="导入 CSV（本应用 / 微信 / 支付宝账单）" onClick={() => csvRef.current?.click()} />
           <input ref={csvRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => void onPickCSV(e.target.files?.[0] ?? null)} />
-          <Btn icon={<Sparkles size={18} />} label="插入演示数据（最近 90 天仿真流水）" onClick={() => void insertDemo()} />
         </div>
 
         <div className="bg-card rounded-2xl p-4">

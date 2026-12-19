@@ -7,7 +7,7 @@ export function AboutPage() {
   const clearCache = async () => {
     try {
       const keys = await caches.keys();
-      await Promise.all(keys.map((k) => caches.delete(k)));
+      await Promise.all(keys.filter((k) => k.endsWith(new URL('./', location.href).href)).map((k) => caches.delete(k)));
       toast('缓存已清除，重新加载后生效');
     } catch {
       toast('当前环境无缓存可清', 'info');
@@ -18,13 +18,13 @@ export function AboutPage() {
     <SettingsShell title="关于">
       <div className="px-3 pt-3 space-y-3">
         <div className="bg-card rounded-2xl p-6 text-center">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-primary text-on-primary flex items-center justify-center text-2xl font-bold mb-3">¥</div>
-          <h2 className="font-bold">鲨鱼记账 Web</h2>
-          <p className="text-xs text-ink-3 mt-1">v1.1.0 · 纯前端 PWA</p>
+          <img src="./apple-touch-icon.png" alt="" className="mx-auto w-16 h-16 rounded-2xl mb-3" />
+          <h2 className="font-bold">琳琳记账</h2>
+          <p className="text-xs text-ink-3 mt-1">v{__APP_VERSION__} · 个人版</p>
           <p className="text-xs text-ink-3 mt-4 leading-5">
-            轻量、无广告、无会员的个人记账工具。
+            账本仅保存在本机，请定期导出备份。
             <br />
-            数据保存在本机浏览器，可导出 CSV / JSON，可加密云备份。
+            基于 <a className="underline" href="./LICENSE.txt">Shark Ledger · MIT</a>
           </p>
         </div>
         <div className="bg-card rounded-2xl">
