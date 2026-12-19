@@ -6,7 +6,6 @@ import { useSettings } from './store/settings';
 import { useUI } from './store/ui';
 import { setupAppHeight } from './utils/compat';
 import { applyTheme } from './utils/theme';
-import { refreshSyncUI, setupSyncLifecycle } from './sync/manager';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TabBar } from './components/TabBar';
 import { Toasts } from './components/Toasts';
@@ -24,8 +23,6 @@ const CategoriesPage = lazy(() => import('./pages/settings/CategoriesPage').then
 const AccountsPage = lazy(() => import('./pages/settings/AccountsPage').then((m) => ({ default: m.AccountsPage })));
 const LedgersPage = lazy(() => import('./pages/settings/LedgersPage').then((m) => ({ default: m.LedgersPage })));
 const DataPage = lazy(() => import('./pages/settings/DataPage').then((m) => ({ default: m.DataPage })));
-const BackupPage = lazy(() => import('./pages/settings/BackupPage').then((m) => ({ default: m.BackupPage })));
-const AccountPage = lazy(() => import('./pages/settings/AccountPage').then((m) => ({ default: m.AccountPage })));
 const AboutPage = lazy(() => import('./pages/settings/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ReportPage = lazy(() => import('./pages/ReportPage').then((m) => ({ default: m.ReportPage })));
 
@@ -57,14 +54,6 @@ export default function App() {
   useEffect(() => {
     setupAppHeight();
     void useData.getState().init();
-    setupSyncLifecycle();
-    // 账号同步生命周期（登录事件/网络恢复补跑）按需加载：未配置 Supabase 时不进主包
-    void import('./sync/account').then((m) => m.setupAccountLifecycle());
-    // 照片云自动上传：保险库同步成功后防抖执行（登录态下才实际运行）
-    window.addEventListener('vault-synced', () => {
-      void import('./vip/photoCloud').then((m) => m.schedulePhotoCloudSync());
-    });
-    refreshSyncUI();
     // 空闲预取 TabBar 三个懒加载页面的 chunk：冷启动后首次切换不再闪骨架屏
     // （每个 chunk 仅几 KB；图表库 208KB 仍保持按需加载，不影响首装体积策略）
     const idle = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback.bind(window) : (cb: () => void) => window.setTimeout(cb, 2200);
@@ -101,10 +90,8 @@ export default function App() {
   if (!ready) {
     return (
       <div className="h-full flex flex-col items-center justify-center bg-header">
-        <div className="w-20 h-20 rounded-3xl bg-card flex items-center justify-center text-4xl font-bold text-ink shadow-lg">
-          ¥
-        </div>
-        <p className="mt-4 text-sm font-medium text-header-ink">鲨鱼记账</p>
+        <img src="./apple-touch-icon.png" alt="" className="w-20 h-20 rounded-3xl shadow-lg" />
+        <p className="mt-4 text-sm font-medium text-header-ink">琳琳记账</p>
       </div>
     );
   }
@@ -125,7 +112,7 @@ export default function App() {
             >
               {mode === 'memory'
                 ? '存储不可用：数据仅保存在内存中，关闭页面即丢失，请导出备份'
-                : 'IndexedDB 不可用（可能处于私密模式），已降级为本地存储，建议尽快导出或云备份'}
+                : 'IndexedDB 不可用（可能处于私密模式），已降级为本地存储，建议尽快导出备份'}
             </div>
           ) : null}
 
@@ -153,8 +140,6 @@ export default function App() {
               <Route path="/settings/accounts" element={<AccountsPage />} />
               <Route path="/settings/ledgers" element={<LedgersPage />} />
               <Route path="/settings/data" element={<DataPage />} />
-              <Route path="/settings/backup" element={<BackupPage />} />
-              <Route path="/settings/account" element={<AccountPage />} />
               <Route path="/settings/about" element={<AboutPage />} />
               <Route path="/report" element={<ReportPage />} />
               <Route path="*" element={<DetailPage />} />
